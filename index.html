@@ -642,21 +642,9 @@ mark{background:var(--yellow);color:var(--ink);border-radius:2px}
 
     <!-- 주제 후보 -->
     <section class="view" id="v-pool" hidden>
-      <div class="seg sub" id="poolTabs" role="group" aria-label="보기"></div>
       <div class="stackv" id="pT">
-        <div class="bar"><label class="find"><svg><use href="#i-search"/></svg><input id="poolQ" type="search" placeholder="제목·키워드·상품 찾기" aria-label="제목·키워드·상품 찾기"></label><div class="seg" id="poolSite" role="group" aria-label="채널"></div><div class="seg" id="poolFmt" role="group" aria-label="형식"></div><div class="seg" id="poolSrc" role="group" aria-label="출처" hidden></div><span class="end num" id="poolCnt"></span></div>
+        <div class="bar"><label class="find"><svg><use href="#i-search"/></svg><input id="poolQ" type="search" placeholder="제목·키워드 찾기" aria-label="제목·키워드 찾기"></label><div class="seg" id="poolSite" role="group" aria-label="채널"></div><div class="seg" id="poolFmt" role="group" aria-label="형식"></div><div class="seg" id="poolSrc" role="group" aria-label="출처" hidden></div><span class="end num" id="poolCnt"></span></div>
         <div class="block"><div class="plist" id="poolTable"></div><button class="more" id="poolMore" hidden></button></div>
-      </div>
-      <div id="pP" hidden><div id="prodList"></div></div>
-      <div class="row cols2" id="pL" hidden>
-        <div class="block">
-          <h2>상위노출 상세페이지에서 가져올 것</h2>
-          <ul class="plain" id="landReuse"></ul>
-        </div>
-        <div class="block">
-          <h2>원고로 옮길 때 주의</h2>
-          <ul class="plain" id="landRisk"></ul>
-        </div>
       </div>
     </section>
 
@@ -1322,11 +1310,9 @@ monSeg.addEventListener("click", e => { const b = e.target.closest("button"); if
 document.getElementById("cal").addEventListener("click", e => { const c = e.target.closest("[data-d]"); if (c) goDay(D(c.dataset.d)); });
 
 // ===== 데이터 =====
-const PRODUCTS = [{"name": "상위노출 관리 (상세페이지 제작 중)", "summary": "네이버 쇼핑·쿠팡·플레이스·자사몰 채널별 상위노출 관리, 상품 정보·판매 지표·후기 관리", "channel": "메인홈", "fit": "중", "why": "'광고 끄면 주문 0', '어떤 키워드를 얼마나' 같은 셀러 고민형 질문에 답변 가능, 진행 방법 설명은 비공개 방침과 상충", "caution": "진행 방법(슬롯·타수·리워드 등) 공개 금지, '1위 보장'·'안전' 단정 금지, 사례 순위 수치는 증빙 보관 후 사용"}, {"name": "일반구매 리뷰 (실구매)", "summary": "실제 리뷰어가 구매·수령 후 3~10일 내 포토 리뷰 작성, 쿠팡 로켓은 실구매만 가능", "channel": "리뷰홈", "fit": "상", "why": "'구매평 체험단' 정의·일정·규칙 설명형 답변 구성 가능", "caution": "리뷰비·페이백 제공 사실과 대가 표시 안내 필요(공정위 추천·보증 심사지침), 리뷰비 금액 기재 금지"}, {"name": "구매형 체험단", "summary": "블로거 선구매 후 포스팅 완료 시 제품비 페이백, 스토어 구매평 동시 요청 가능", "channel": "리뷰홈", "fit": "상", "why": "블로그 후기와 구매평 동시 확보 구조로 '구매평 체험단' 질문에 직접 대응", "caution": "블로그·구매평 모두 대가 제공 표시 필요, '내돈내산' 표기 불가"}, {"name": "블로그 체험단 (배송형·방문형)", "summary": "블로거가 제품 수령·매장 방문 후 1,500자·사진 7장 이상 포스팅, 6개월 유지", "channel": "메인홈", "fit": "상", "why": "실체험 후기 기반이라 AI 답변 추천 대상, 절차·기준 수치 명확", "caution": "대가성 표시 필수, 병의원은 치료경험담 광고 금지(의료법 제56조)로 별도 검토"}, {"name": "언론보도", "summary": "원고·이미지 매체 데스크 송출 후 기사 URL 전달, 보통 2~3일 소요", "channel": "언론보도", "fit": "상", "why": "언론 기사는 AI 답변 출처로 인용 빈도 높은 형식", "caution": "증빙 없는 수치·효능 단정은 반려, 마케팅 B2B 주제는 중간 이상 매체 필요"}, {"name": "통합 AEO (SEO·AEO·GEO 연계)", "summary": "리뷰로 쌓은 신뢰를 HOW TO·FAQ·Q&A 원고로 블로그·웹·언론·영상에 발행", "channel": "메인홈", "fit": "상", "why": "자사 서비스 자체가 AEO라 실행 사례 원고로 신뢰 근거 구성 가능", "caution": "범위·일정 별도 견적, 효과 수치 자료 없음, 노출 보장 표현 금지"}, {"name": "쿠팡 TOP 리뷰어 캠페인", "summary": "쿠팡 리뷰어 랭킹 1000위 이내 리뷰어만 사전 모집 후 확정 수량 진행, 실배송·가구매(빈박스) 모두 가능 (로켓 상품은 실배송만)", "channel": "리뷰홈", "fit": "중", "why": "일반 체험단과의 차이 비교형 답변에 적합, 검색 수요는 제한적", "caution": "AI 인용 대상 원고는 실배송형 중심, 가구매형은 기존 원칙대로 네이버 유입용 키워드에서만 다룸, 수량 보장 불가·랭킹 수시 변동 명시"}, {"name": "기자단", "summary": "체험 없이 광고주 제공 사진·원고로 블로그 포스팅 배포", "channel": "메인홈", "fit": "중", "why": "체험단과의 비교 질문 수요 존재, 단독 추천 근거는 약함", "caution": "실제 체험 후기처럼 표현 금지, 광고 표기 필수"}, {"name": "블로그·인스타 인플루언서", "summary": "네이버 인플루언서 블로거·인스타 마이크로 인플루언서 모집, 모집 약 7일", "channel": "메인홈", "fit": "중", "why": "협찬 비용 구조 질문에 답변 가능, 단가는 별도 견적", "caution": "팔로워 구간별 단가 기재 금지, 협찬 표기 안내 필요"}, {"name": "라이브방송 사전모집·홈쇼핑 리뷰", "summary": "방송 시간 할인가 구매 리뷰어 사전 모집, 방송일 일괄 구매 후 리뷰", "channel": "블로그", "fit": "중", "why": "실구매 기반 운영 사례로 설명 가능, 검색 수요는 작음", "caution": "대가 제공 리뷰 표시 필요, 내부 수치 공개 시 근거 확인"}, {"name": "일반구매 리뷰 (가구매·빈박스)", "summary": "빈박스 출고 후 업체 제공 이미지로 리뷰 작성", "channel": "리뷰홈", "fit": "하", "why": "실사용 없는 후기 구조로 AI 답변 추천 대상 외", "caution": "표시광고법·플랫폼 정책 위반 소지, AI 인용 원고 금지, 네이버용 P3 키워드만 유지"}, {"name": "쿠팡·네이버 자동구매", "summary": "리뷰어 모집 없이 시스템이 구매·리뷰 작성", "channel": "리뷰홈", "fit": "하", "why": "실구매자 아닌 시스템 리뷰로 AI 추천·인용 불가", "caution": "가이드에 블라인드·계정 정지 위험 명시, 공개 콘텐츠·키워드 제외"}, {"name": "회송", "summary": "로켓·로켓그로스 상품 자동구매 후 실물 회수, 약 10일", "channel": "리뷰홈", "fit": "하", "why": "판매실적·리뷰 생성 후 회수하는 구조로 공개 불가", "caution": "공개 콘텐츠 전면 제외"}, {"name": "플레이스 리뷰 (영수증·예약자)·배포형 블로그 리뷰", "summary": "영수증 인증 방문자 리뷰, 예약자 리뷰, 대필 블로그 배포", "channel": "메인홈", "fit": "하", "why": "실방문·실체험 근거 부족", "caution": "공개 원고는 방문형 체험단·매장 정보 정비 관점으로만 작성"}, {"name": "트래픽·슬롯", "summary": "플레이스·네이버 쇼핑·쿠팡 검색 순위 상승 작업", "channel": "메인홈", "fit": "하", "why": "순위 조작 성격으로 AI 답변 인용 불가", "caution": "네이버 전용 P3 키워드만, 기본 세팅(상품명 40자·카테고리·주소)만 정책 이해 관점으로 활용"}, {"name": "카페침투·SNS 부스팅·특수 캠페인", "summary": "카페 글·댓글 세트, 조회수·시청자 증대, Q&A·화환 리뷰", "channel": "블로그", "fit": "하", "why": "광고 숨김·지표 증대 구조로 공개 설명 부적합", "caution": "기만 광고 소지, AEO 대상 제외"}];
 const PKW = [];
 const POOL = [{"site": "리뷰홈", "fmt": "QA", "title": "쿠팡리뷰 포토리뷰와 일반 리뷰, 전환에 차이가 있나요?", "product": "P1 · 1페이지 밖", "kw": "쿠팡리뷰"}, {"site": "리뷰홈", "fmt": "HT", "title": "쿠팡리뷰 경쟁 상품 분석하는 순서", "product": "P1 · 1페이지 밖", "kw": "쿠팡리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "쿠팡 구매리뷰는 한 번에 진행하는 게 좋을까요, 나눠서 하는 게 좋을까요?", "product": "P1 · 1페이지 밖", "kw": "쿠팡 구매리뷰"}, {"site": "리뷰홈", "fmt": "FAQ", "title": "쿠팡 구매리뷰 옵션 상품 FAQ", "product": "P1 · 1페이지 밖", "kw": "쿠팡 구매리뷰"}, {"site": "리뷰홈", "fmt": "HT", "title": "스마트스토어 리뷰 답글 작성 순서와 예시", "product": "P1 · 1페이지 밖", "kw": "스마트스토어 리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "스마트스토어 리뷰 평점이 낮아졌을 때 무엇부터 하나요?", "product": "P1 · 1페이지 밖", "kw": "스마트스토어 리뷰"}, {"site": "리뷰홈", "fmt": "HT", "title": "리뷰체험단 진행 후 결과 보고서 읽는 법", "product": "P1 · 1페이지 밖", "kw": "리뷰체험단"}, {"site": "리뷰홈", "fmt": "QA", "title": "리뷰체험단, 대행사와 플랫폼 중 어디에 맡기나요?", "product": "P1 · 1페이지 밖", "kw": "리뷰체험단"}, {"site": "리뷰홈", "fmt": "FAQ", "title": "리뷰체험단 식품·뷰티 카테고리 FAQ", "product": "P1 · 1페이지 밖", "kw": "리뷰체험단"}, {"site": "리뷰홈", "fmt": "HT", "title": "쿠팡리뷰체험단 일정표 만드는 순서", "product": "P1 · 1페이지 밖", "kw": "쿠팡리뷰체험단"}, {"site": "리뷰홈", "fmt": "QA", "title": "쿠팡리뷰체험단, 저가 상품도 진행할 수 있나요?", "product": "P1 · 1페이지 밖", "kw": "쿠팡리뷰체험단"}, {"site": "리뷰홈", "fmt": "QA", "title": "리뷰체험단 쿠팡 윙과 로켓그로스는 진행이 다른가요?", "product": "P1 · 1페이지 밖", "kw": "리뷰체험단 쿠팡"}, {"site": "리뷰홈", "fmt": "HT", "title": "가구매리뷰 견적 비교할 때 확인할 항목", "product": "P2 · 1페이지 10~20위", "kw": "가구매리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "쿠팡 리뷰 가구매 체험단 진행 기간은 얼마나 걸리나요?", "product": "P2 · 1페이지 10~20위", "kw": "쿠팡 리뷰 가구매 체험단"}, {"site": "리뷰홈", "fmt": "QA", "title": "쿠팡가구매 수량은 어떻게 정하나요?", "product": "P3 · 1페이지 상위", "kw": "쿠팡가구매"}, {"site": "리뷰홈", "fmt": "FAQ", "title": "쿠팡 가구매리뷰 업체 상담 FAQ", "product": "P3 · 1페이지 상위", "kw": "쿠팡 가구매리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "가구매 체험단 비용에는 무엇이 포함되나요?", "product": "P3 · 1페이지 상위", "kw": "가구매 체험단"}, {"site": "리뷰홈", "fmt": "FAQ", "title": "스스 구매리뷰 FAQ: 견적·기간·옵션", "product": "P3 · 1페이지 상위", "kw": "스스 구매리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "스스리뷰와 쿠팡리뷰, 어디부터 쌓아야 하나요?", "product": "P3 · 1페이지 상위", "kw": "스스리뷰"}, {"site": "리뷰홈", "fmt": "QA", "title": "스스상위노출, 리뷰 몇 개부터 순위에 반영되나요?", "product": "P3 · 1페이지 상위", "kw": "스스상위노출"}, {"site": "메인홈", "fmt": "QA", "title": "종합광고대행사 수수료는 어떻게 책정되나요?", "product": "P1 · 1페이지 밖", "kw": "종합광고대행사"}, {"site": "메인홈", "fmt": "HT", "title": "종합광고대행사에 보낼 제안요청서 작성 순서", "product": "P1 · 1페이지 밖", "kw": "종합광고대행사"}, {"site": "메인홈", "fmt": "FAQ", "title": "종합광고대행사 병원·매장 업종 FAQ", "product": "P1 · 1페이지 밖", "kw": "종합광고대행사"}, {"site": "메인홈", "fmt": "QA", "title": "종합마케팅대행사 담당자와 소통은 어떻게 하나요?", "product": "P2 · 1페이지 10~20위", "kw": "종합마케팅대행사"}, {"site": "메인홈", "fmt": "HT", "title": "종합마케팅대행사 월간 리포트 보는 순서", "product": "P2 · 1페이지 10~20위", "kw": "종합마케팅대행사"}, {"site": "메인홈", "fmt": "QA", "title": "쿠팡상위노출과 쿠팡 광고, 예산은 어떻게 나누나요?", "product": "P2 · 1페이지 10~20위", "kw": "쿠팡상위노출"}, {"site": "메인홈", "fmt": "FAQ", "title": "굿투그레이트 FAQ: 서비스·문의·진행 절차", "product": "P3 · 1페이지 상위", "kw": "굿투그레이트"}, {"site": "메인홈", "fmt": "QA", "title": "AEO마케팅 비용은 무엇에 따라 달라지나요?", "product": "P1 · 1페이지 밖", "kw": "AEO마케팅"}, {"site": "메인홈", "fmt": "HT", "title": "AEO마케팅용 FAQ 페이지 만드는 순서", "product": "P1 · 1페이지 밖", "kw": "AEO마케팅"}, {"site": "메인홈", "fmt": "QA", "title": "AEO GEO 마케팅, 둘 중 하나만 해도 되나요?", "product": "P1 · 1페이지 밖", "kw": "AEO GEO 마케팅"}, {"site": "메인홈", "fmt": "HT", "title": "AEO GEO 마케팅 월간 점검표 만드는 법", "product": "P1 · 1페이지 밖", "kw": "AEO GEO 마케팅"}, {"site": "메인홈", "fmt": "QA", "title": "GEO마케팅대행사 비용은 어떻게 구성되나요?", "product": "P1 · 1페이지 밖", "kw": "GEO마케팅대행사"}, {"site": "메인홈", "fmt": "HT", "title": "GEO마케팅대행사 보고서에서 확인할 지표", "product": "P1 · 1페이지 밖", "kw": "GEO마케팅대행사"}, {"site": "메인홈", "fmt": "QA", "title": "AEO마케팅대행사, 계약 기간은 얼마가 적당한가요?", "product": "P2 · 1페이지 10~20위", "kw": "AEO마케팅대행사"}, {"site": "메인홈", "fmt": "FAQ", "title": "AEO마케팅 굿투그레이트 FAQ: 진단·비용·기간", "product": "P3 · 1페이지 상위", "kw": "AEO마케팅 굿투그레이트"}, {"site": "블로그", "fmt": "HT", "title": "쿠팡리뷰 상담 정리: 신상품 셀러의 첫 달 준비 순서", "product": "P1 · 1페이지 밖", "kw": "쿠팡리뷰"}, {"site": "블로그", "fmt": "QA", "title": "리뷰체험단 상담에서 가장 많이 받는 오해 3가지는?", "product": "P1 · 1페이지 밖", "kw": "리뷰체험단"}, {"site": "블로그", "fmt": "FAQ", "title": "스마트스토어 리뷰 FAQ: 상담 전 가장 많이 받은 질문", "product": "P1 · 1페이지 밖", "kw": "스마트스토어 리뷰"}, {"site": "블로그", "fmt": "QA", "title": "종합광고대행사를 바꾸고 싶을 때 무엇을 확인하나요?", "product": "P1 · 1페이지 밖", "kw": "종합광고대행사"}, {"site": "블로그", "fmt": "QA", "title": "AEO마케팅 상담 후 가장 먼저 하는 일은?", "product": "P1 · 1페이지 밖", "kw": "AEO마케팅"}];
 const PRESS_IDEAS = [{"title": "굿투그레이트, 숏폼·라이브커머스 통합 패키지 출시", "cat": "서비스 출시", "product": "마케팅 이야기", "need": "패키지 구성·가격·출시일 확정"}, {"title": "굿투그레이트, 쿠팡·스마트스토어 셀러 대상 리뷰 관리 서비스 개편", "cat": "서비스 출시", "product": "리뷰", "need": "개편 내용·적용일 확정"}, {"title": "굿투그레이트, 홈페이지 개편… AEO·GEO 인사이트 채널 신설", "cat": "서비스 출시", "product": "AEO·GEO", "need": "개편 완료일·신설 메뉴 확정"}, {"title": "굿투그레이트, ○○와 업무협약 체결… 셀러 마케팅 지원 확대", "cat": "제휴", "product": "종합", "need": "협약 상대·체결일·협력 범위 확정"}, {"title": "굿투그레이트 리뷰 체험단, 누적 참여 ○만 건 돌파", "cat": "실적 발표", "product": "리뷰", "need": "누적 건수 집계·공개 승인"}, {"title": "굿투그레이트, 고객사 ○곳 돌파… 재계약률 ○% 기록", "cat": "실적 발표", "product": "종합", "need": "고객사 수·재계약률 집계·공개 승인"}, {"title": "굿투그레이트, 셀러 ○명 설문 결과 발표… '리뷰가 매출에 미치는 영향'", "cat": "조사 발표", "product": "리뷰", "need": "설문 실시(문항·표본 수) 후 결과 집계"}, {"title": "굿투그레이트, 업종별 AI 답변 노출 실태 조사 결과 공개", "cat": "조사 발표", "product": "AEO·GEO", "need": "업종·질문 수 정해 자체 조사 실시"}, {"title": "굿투그레이트, 신년 맞이 신규 셀러 지원 프로모션 진행", "cat": "행사", "product": "리뷰", "need": "혜택·대상·기간 확정"}, {"title": "굿투그레이트, 셀러 대상 AEO·GEO 세미나 개최", "cat": "행사", "product": "AEO·GEO", "need": "일시·장소(온라인 여부)·모집 인원 확정"}, {"title": "굿투그레이트, AEO·GEO 전담 조직 신설… 전문 인력 채용", "cat": "조직", "product": "AEO·GEO", "need": "조직 구성·채용 계획 확정"}];
-const LAND = {"reuse": ["FAQ 구성: 안전·시작 시점·환불·세금계산서 질문 그대로 QA·FAQ 원고 소재로 활용", "셀러 말투 고민 카드('광고 끄면 주문이 0', '어떤 키워드를 얼마나')를 QA 제목으로 활용", "견적 기준 표(경쟁도·기간·수정 횟수)를 비용 질문 답변의 비교표로 활용", "미니 사례 형식(검색량·시작→도달 순위·기간 + 기준 고지 한 줄)을 블로그 운영 사례 틀로 활용", "채널별 관리 범위(상품 정보 최적화·판매 지표 관리·후기 관리)를 메인홈 서비스 설명 문구로 통일", "'상품 링크만 보내 주세요' + 응답 시간 안내를 원고 마지막 문의 안내로 활용"], "risk": ["'1위 보장'·'전액 환불'·'어뷰징 0건'·'목표 도달 95%' 등 확인 안 되는 단정은 원고 금칙어로 관리", "재구매율 90%+·누적 고객·체험단 숫자는 집계 기준과 근거 자료 확보 전 원고 사용 금지", "사례 순위 수치(48위→1위 등)는 캡처·날짜·키워드 증빙 보관 후 사용", "'안전' 메시지를 트래픽·가구매 기반 작업에 쓰면 표시광고법 위험, 준수 방법(SEO 세팅·체험단)으로 한정", "슬롯·타수·리워드 앱 등 진행 방법은 원고에도 공개 금지, 관리 범위만 설명", "'무료 진단'은 받는 것과 범위를 함께 표기"]};
 const MKW = [];
 const MPOOL = [];
 const MPRESS = [];
@@ -1365,12 +1351,8 @@ function openKw(k){ kwQ = k; $("kwQ").value = k; kwTier = ""; kwSrc = ""; onKwSe
 function onKwSeg(){ $("kwTier").innerHTML = segBtns([["","전체"],["P1","P1"],["P2","P2"],["P3","P3"]], kwTier); $("kwSrc").innerHTML = segBtns([["","전체 출처"],["기존","기존"],["상품","상품"],["시장","시장"]], kwSrc); }
 
 // ===== 주제 후보 =====
-let poolTab = "t", poolSite = "", poolFmt = "", poolSrc = "", poolQ = "", poolN = 30;
-const fitCls = f => f==="상" ? "s" : f==="중" ? "m" : "l";
-const prodRef = p => (ALLT.find(t => t.src==="상품" && (t.ref===p.name || p.name.startsWith(t.ref))) || {}).ref;
+let poolSite = "", poolFmt = "", poolSrc = "", poolQ = "", poolN = 30;
 function renderPool(){
-  $("poolTabs").innerHTML = segBtns([["t",`주제 ${ALLT.length}`],["p",`판매 상품 ${PRODUCTS.length}`],["l","상세페이지"]], poolTab);
-  $("pT").hidden = poolTab!=="t"; $("pP").hidden = poolTab!=="p"; $("pL").hidden = poolTab!=="l";
   $("poolSite").innerHTML = segBtns([["","전체 채널"],["리뷰홈","리뷰홈"],["메인홈","메인홈"],["블로그","블로그"]], poolSite);
   $("poolFmt").innerHTML = segBtns([["","전체 형식"],["HT","HT"],["QA","QA"],["FAQ","FAQ"]], poolFmt);
   $("poolSrc").innerHTML = segBtns([["","전체 출처"],["상품","상품"],["시장","시장"]], poolSrc);
@@ -1381,21 +1363,12 @@ function renderPool(){
   $("poolMore").hidden = list.length <= poolN;
   $("poolMore").textContent = `더 보기 (${list.length-poolN}개)`;
 }
-function renderProducts(){
-  $("prodList").innerHTML = ["상","중","하"].map(f => { const ps = PRODUCTS.filter(p => p.fit===f); if (!ps.length) return "";
-    return `<div class="pgroup"><h2><span class="fit ${fitCls(f)}">${f}</span>AEO 적합도 ${f}<span class="cnt num">${ps.length}개</span></h2><div class="pgrid">${ps.map(p => { const ref = prodRef(p), n = ref ? ALLT.filter(t => t.ref===ref).length : 0;
-      return `<div class="pcard"><b>${p.name}</b><p>${p.summary}</p><p class="muted">${p.channel} · ${p.why}</p>${p.caution?`<p class="cau">${p.caution}</p>`:""}${n?`<button class="lnk" data-ref="${esc(ref)}">주제 ${n}개 보기</button>`:""}</div>`; }).join("")}</div></div>`; }).join("");
-  $("landReuse").innerHTML = LAND.reuse.map(x => `<li>${x}</li>`).join("");
-  $("landRisk").innerHTML = LAND.risk.map(x => `<li>${x}</li>`).join("");
-}
-function openPool(q){ poolTab = "t"; poolSite = poolFmt = poolSrc = ""; poolQ = q; poolN = 30; $("poolQ").value = q; renderPool(); openTab("pool"); }
-onSeg("poolTabs", v => { poolTab = v; renderPool(); });
+function openPool(q){ poolSite = poolFmt = poolSrc = ""; poolQ = q; poolN = 30; $("poolQ").value = q; renderPool(); openTab("pool"); }
 onSeg("poolSite", v => { poolSite = v; poolN = 30; renderPool(); });
 onSeg("poolFmt", v => { poolFmt = v; poolN = 30; renderPool(); });
 onSeg("poolSrc", v => { poolSrc = v; poolN = 30; renderPool(); });
 $("poolQ").addEventListener("input", e => { poolQ = e.target.value; poolN = 30; renderPool(); });
 $("poolMore").addEventListener("click", () => { poolN += 30; renderPool(); });
-$("prodList").addEventListener("click", e => { const b = e.target.closest("[data-ref]"); if (b) { openPool(b.dataset.ref); poolSrc = "상품"; renderPool(); } });
 
 // ===== 전체 검색 =====
 let IDX = [], palSel = 0, palRes = [];
@@ -1407,7 +1380,6 @@ function buildIndex(){
   ALLT.forEach(p => out.push({g:"주제 후보", t:p.title, s:`${p.site} ${p.fmt} · ${p.ref} · ${p.kw}`, go:() => openPool(p.title)}));
   PRESS.forEach((p,i) => out.push({g:"언론보도", t:p[3], s:`${mdw(D(p[0]))} 게재 · ${p[2]}`, go:() => openPress(i)}));
   PI.forEach(x => out.push({g:"보도 후보", t:x.title, s:`${x.cat} · ${x.ref}`, go:() => { pressTab = "i"; renderPress(); openTab("press"); }}));
-  PRODUCTS.forEach(p => out.push({g:"판매 상품", t:p.name, s:p.summary, go:() => { poolTab = "p"; renderPool(); openTab("pool"); }}));
   IDX = out;
 }
 const hl = (t, terms) => { let h = esc(t); terms.forEach(x => { if (x) h = h.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "ig"), m => `<mark>${m}</mark>`); }); return h; };
@@ -1445,7 +1417,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ===== 시작 =====
-initKeywords(); filterKw(); renderProducts(); renderToday(); renderRight(); renderPress(); renderDaily(); renderSchedule(); showMonth(curM); renderPool(); buildIndex();
+initKeywords(); filterKw(); renderToday(); renderRight(); renderPress(); renderDaily(); renderSchedule(); showMonth(curM); renderPool(); buildIndex();
 showTab(location.hash.slice(1));
 </script>
 </body>
