@@ -634,7 +634,7 @@ mark{background:var(--yellow);color:var(--ink);border-radius:2px}
           <li>뜻이 같은 키워드('쿠팡리뷰체험단', '리뷰체험단 쿠팡' 등)도 표기별로 따로 발행</li>
           <li>네이버 순위는 매주 화요일 확인, 1페이지에 올라온 키워드는 P3로 내리고 밀린 키워드는 P1로 올림</li>
           <li>블로그·웹사이트 주제는 이서연·김영광이 주요 키워드 안에서 매주 선정, 보고 후 확정</li>
-          <li>언론보도는 이서연·김승일·김영광 3명이 정·부 구분 없이 매주 함께 조율, 화요일 주제 컨펌</li>
+          <li>언론보도는 김승일 메인, 이서연·김영광 서브로 매주 조율, 화요일 주제 컨펌</li>
           <li>언론보도 키워드는 고정 목록 없이 주마다 보도 주제에 맞춰 정하고, 넥스트몽에 걸리는 단어는 바꿔 쓰기</li>
         </ul>
       </div>
@@ -820,9 +820,9 @@ mark{background:var(--yellow);color:var(--ink);border-radius:2px}
   </div>
   <div class="rsec">
     <h2>담당</h2>
-    <div class="notif" data-ps="lee"><span class="ic" style="--pc:var(--c-main)">서</span><span class="tx"><span>이서연</span><small>블로그·웹사이트 업로드 주담당, 키워드·주제·내용은 김영광과 함께. 언론보도 김승일·김영광과 함께 진행 (정·부 구분 없음)</small></span></div>
-    <div class="notif" data-ps="ksi"><span class="ic" style="--pc:var(--yellow)">승</span><span class="tx"><span>김승일</span><small>언론보도 이서연·김영광과 함께 진행 (정·부 구분 없음)</small></span></div>
-    <div class="notif" data-ps="kim"><span class="ic" style="--pc:var(--c-blog)">영</span><span class="tx"><span>김영광</span><small>언론보도 이서연·김승일과 함께 진행 (정·부 구분 없음), 블로그·웹사이트 키워드·주제 함께 기획, 성과 확인</small></span></div>
+    <div class="notif" data-ps="lee"><span class="ic" style="--pc:var(--c-main)">서</span><span class="tx"><span>이서연</span><small>블로그·웹사이트 업로드 주담당, 키워드·주제·내용은 김영광과 함께. 언론보도 서브 (메인 김승일)</small></span></div>
+    <div class="notif" data-ps="ksi"><span class="ic" style="--pc:var(--yellow)">승</span><span class="tx"><span>김승일</span><small>언론보도 메인, 이서연·김영광이 서브로 함께 진행</small></span></div>
+    <div class="notif" data-ps="kim"><span class="ic" style="--pc:var(--c-blog)">영</span><span class="tx"><span>김영광</span><small>언론보도 서브 (메인 김승일), 블로그·웹사이트 키워드·주제 함께 기획, 성과 확인</small></span></div>
     <div class="notif" data-ps="t"><span class="ic" style="--pc:var(--c-press)">컨</span><span class="tx"><span>팀장</span><small>모든 주제 보고·컨펌 (블로그·웹 주제 확정, 보도 주제·초안·최종안)</small></span></div>
   </div>
 </aside>
@@ -890,12 +890,12 @@ const PRESS = [
   ["2026-12-28","blog","운영 사례","2026년 운영 결산과 2027 전망: 캠페인 성과·AI 검색 변화","연간 실적 공개 승인 · 대표 코멘트"]
 ];
 const STEPS = [
-  {name:"보도 내용 조율",short:"내용 조율",desc:"보도 키워드·주제·근거 후보 함께 정리",who:W("lee","ksi","kim")},
-  {name:"주제 컨펌",short:"주제 컨펌",desc:"팀장에게 주제·핵심 메시지 보고 후 확정",who:W("lee","ksi","kim","t")},
-  {name:"원고·배너 제작",short:"원고·배너",desc:"확정 주제로 원고 초안·배너 제작, 내용 함께 점검",who:W("lee","ksi","kim")},
-  {name:"초안 컨펌 후 수정",short:"초안 컨펌",desc:"팀장에게 초안 보고 후 의견 반영해 당일 수정",who:W("t","lee","ksi","kim")},
-  {name:"최종 컨펌 후 발행 요청",short:"최종 컨펌",desc:"팀장 최종안 컨펌 후 매체에 발행 요청",who:W("t","lee","ksi","kim")},
-  {name:"보도 게재",short:"보도 게재",desc:"게재 확인 후 관련 홈페이지 글과 상호 링크",who:W("lee","ksi","kim")}
+  {name:"보도 내용 조율",short:"내용 조율",desc:"보도 키워드·주제·근거 후보 함께 정리",who:W("ksi","lee+","kim+")},
+  {name:"주제 컨펌",short:"주제 컨펌",desc:"팀장에게 주제·핵심 메시지 보고 후 확정",who:W("ksi","lee+","kim+","t")},
+  {name:"원고·배너 제작",short:"원고·배너",desc:"확정 주제로 원고 초안·배너 제작, 내용 함께 점검",who:W("ksi","lee+","kim+")},
+  {name:"초안 컨펌 후 수정",short:"초안 컨펌",desc:"팀장에게 초안 보고 후 의견 반영해 당일 수정",who:W("t","ksi","lee+","kim+")},
+  {name:"최종 컨펌 후 발행 요청",short:"최종 컨펌",desc:"팀장 최종안 컨펌 후 매체에 발행 요청",who:W("t","ksi","lee+","kim+")},
+  {name:"보도 게재",short:"보도 게재",desc:"게재 확인 후 관련 홈페이지 글과 상호 링크",who:W("ksi","lee+","kim+")}
 ];
 const POFF = [-7,-6,-5,-4,-3,0];
 const PD_CACHE = new Map();
@@ -907,7 +907,7 @@ function pressDates(p){
   for (let k=3;k>=0;k--){ let n = addD(pd,POFF[k]); const lim = addD(ds[k+1],-1); if (n > lim) n = lim; ds[k] = prevWD(n); }
   PD_CACHE.set(p[0], ds); return ds;
 }
-const PREP = {name:"첫 보도 준비",short:"보도 준비",desc:"첫 보도(11/10) 키워드·주제 후보와 근거 자료 정리",freq:"11/4~11/6",who:W("lee","ksi","kim"),kind:"prep"};
+const PREP = {name:"첫 보도 준비",short:"보도 준비",desc:"첫 보도(11/10) 키워드·주제 후보와 근거 자료 정리",freq:"11/4~11/6",who:W("ksi","lee+","kim+"),kind:"prep"};
 
 // ===== 블로그·웹 주간 주제 확정 =====
 const BLOG_WEEKS = [];
