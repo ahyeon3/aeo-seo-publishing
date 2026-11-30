@@ -449,7 +449,8 @@ body{font-size:15px;line-height:24px;letter-spacing:-.01em;word-break:keep-all;o
 .card .big{font-size:28px;line-height:36px;letter-spacing:-.02em}
 .fmtc .code{letter-spacing:-.01em}
 .side{padding:24px 16px;gap:20px}
-.badge{font-weight:600;letter-spacing:.01em;padding:4px 8px}
+.badge{font-weight:700;letter-spacing:.02em;padding:4px 8px;gap:10px}
+.logo{width:30px;height:30px;flex:none;background:currentColor;-webkit-mask:url(logo-mark.png) center/contain no-repeat;mask:url(logo-mark.png) center/contain no-repeat}
 .sec{gap:2px;padding-bottom:0}
 .sec-l{font-size:12px;line-height:18px;padding:4px 12px 6px}
 .nav{height:38px;border-radius:10px}
@@ -543,7 +544,7 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
 
 <div class="app" id="app">
 <aside class="side" aria-label="메뉴">
-  <div class="badge"><span class="avatar">G</span><span>GOOD TO GREAT</span></div>
+  <div class="badge"><span class="logo" role="img" aria-label="GOOD TO GREAT 로고"></span><span>GOOD TO GREAT</span></div>
   <div class="sec">
     <button class="nav" data-t="overview"><svg class="ico"><use href="#i-pie"/></svg>오늘</button>
   </div>
