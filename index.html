@@ -507,6 +507,12 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
 .toast{font-size:14px;padding:10px 16px;border-radius:10px}
 .pal-i{padding:10px 12px}
 .more{height:40px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--fg10)}
+.rules .rn{grid-row:1/3;width:28px;height:28px;border-radius:8px;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.rules b{font-weight:600;font-size:15px;line-height:24px;align-self:center}
+.rules small{grid-column:2;font-size:13px;line-height:20px;color:var(--fg60)}
+.block>h2 .lnk{font-size:13px}
 .col21{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
 .flow:not(.list){grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 @media (max-width:1420px){.col21{grid-template-columns:1fr}.app:not(.no-right) #dayView{grid-template-columns:1fr}.app:not(.no-right) .card{padding:20px 18px}.app:not(.no-right) .cols2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
@@ -547,6 +553,7 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
   <div class="badge"><span class="logo" role="img" aria-label="GOOD TO GREAT 로고"></span><span>GOOD TO GREAT</span></div>
   <div class="sec">
     <button class="nav" data-t="overview"><svg class="ico"><use href="#i-pie"/></svg>오늘</button>
+    <button class="nav" data-t="guide"><svg class="ico"><use href="#i-book"/></svg>운영 원칙</button>
   </div>
   <div class="sec">
     <div class="sec-l">스케줄</div>
@@ -559,7 +566,6 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
     <button class="nav" data-t="keywords"><svg class="ico"><use href="#i-key"/></svg>키워드</button>
     <button class="nav" data-t="pool"><svg class="ico"><use href="#i-box"/></svg>주제 후보</button>
     <button class="nav" data-t="press"><svg class="ico"><use href="#i-news"/></svg>언론보도</button>
-    <button class="nav" data-t="guide"><svg class="ico"><use href="#i-book"/></svg>작성 기준</button>
   </div>
 </aside>
 
@@ -593,6 +599,10 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
         <button class="card" data-go="press"><span class="t14s">이번 주 보도</span><div class="v"><span class="big num" id="kPress"></span><span class="delta muted" id="kPressSub"></span></div></button>
         <button class="card tint purple" data-go="schedule" data-wk="1"><span class="t14s">다음 주 주제 확정</span><div class="v"><span class="big num" id="kNext"></span><span class="delta" id="kNextSub"></span></div></button>
       </div>
+      <div class="block">
+        <h2>글 쓰기 전 확인<button class="lnk" data-go="guide">운영 원칙 전체</button></h2>
+        <ol class="rules"><li><span class="rn num">1</span><b>제목 맨 앞에 키워드</b><small>띄어쓰기까지 키워드 표 그대로</small></li><li><span class="rn num">2</span><b>사이트에 맞는 주제</b><small>리뷰홈은 리뷰, 메인홈은 마케팅·AEO, 블로그는 종합</small></li><li><span class="rn num">3</span><b>블로그 글에 홈페이지 글 링크</b><small>같은 날 올린 글로 연결</small></li><li><span class="rn num">4</span><b>키워드는 반복, 제목은 새로</b><small>같은 제목 다시 쓰지 않기</small></li></ol>
+      </div>
       <div class="row col21">
         <div class="block">
           <h2>오늘 할 일<span class="cnt" id="todayHead"></span></h2>
@@ -608,19 +618,19 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
           <h2>사이트별 역할<span class="cnt num">주 46건</span></h2>
           <div class="stack" aria-hidden="true"><span style="--cc:var(--c-review);flex:15"></span><span style="--cc:var(--c-main);flex:15"></span><span style="--cc:var(--c-blog);flex:15"></span><span style="--cc:var(--c-press);flex:1"></span></div>
           <ul class="legend">
-            <li style="--cc:var(--c-review)"><span class="tag"><span class="dot"></span>리뷰홈 · 리뷰이야기</span><b>g2greview.com · 쿠팡리뷰·가구매리뷰·스스리뷰·리뷰체험단 등 리뷰 관련 글</b><span class="num ln">주 15건</span></li>
-            <li style="--cc:var(--c-main)"><span class="tag"><span class="dot"></span>메인홈 · 마케팅 이야기</span><b>gtog2024.com · 종합광고·IMC 광고·바이럴·숏폼·라이브커머스 등 마케팅 상품 전반</b><span class="num ln">격일</span></li>
-            <li style="--cc:var(--c-main)"><span class="tag"><span class="dot"></span>메인홈 · 인사이트</span><b>gtog2024.com/AEOGEO · AEO·GEO·AI 관련 글</b><span class="num ln">격일</span></li>
-            <li style="--cc:var(--c-blog)"><span class="tag"><span class="dot"></span>네이버 블로그</span><b>리뷰·마케팅·AEO 종합, 같은 날 홈페이지 글로 링크</b><span class="num ln">주 15건</span></li>
-            <li style="--cc:var(--c-press)"><span class="tag"><span class="dot"></span>언론보도</span><b>출시·공개·제휴·수치 돌파 등 새 소식 보도</b><span class="num ln">주 1건</span></li>
+            <li style="--cc:var(--c-review)"><span class="tag"><span class="dot"></span>리뷰홈 · 리뷰이야기</span><b>g2greview.com · 리뷰 글 (쿠팡리뷰, 가구매리뷰, 스스리뷰, 리뷰체험단)</b><span class="num ln">주 15건</span></li>
+            <li style="--cc:var(--c-main)"><span class="tag"><span class="dot"></span>메인홈 · 마케팅 이야기</span><b>gtog2024.com · 마케팅 상품 글 (종합광고, IMC 광고, 바이럴, 숏폼, 라이브커머스)</b><span class="num ln">격일</span></li>
+            <li style="--cc:var(--c-main)"><span class="tag"><span class="dot"></span>메인홈 · 인사이트</span><b>gtog2024.com/AEOGEO · AEO, GEO, AI 글</b><span class="num ln">격일</span></li>
+            <li style="--cc:var(--c-blog)"><span class="tag"><span class="dot"></span>네이버 블로그</span><b>전 분야 종합, 같은 날 올린 홈페이지 글 링크</b><span class="num ln">주 15건</span></li>
+            <li style="--cc:var(--c-press)"><span class="tag"><span class="dot"></span>언론보도</span><b>새 소식 (출시, 공개, 제휴, 실적, 조사 결과)</b><span class="num ln">주 1건</span></li>
           </ul>
         </div>
         <div class="block">
           <h2>결정 필요<span class="cnt num">3건</span></h2>
           <ol class="todo">
-            <li><span><b>주말 발행 여부</b><small>현재 평일 기준 주 45건</small></span></li>
-                        <li><span><b>공개 가능한 데이터</b><small>원고·보도에 쓸 수치와 사례 범위</small></span></li>
-            <li><span><b>언론보도 매체·발행 요일</b><small>컨펌 요일 화(주제) · 목(초안) · 금(최종)</small></span></li>
+            <li><span><b>주말 발행 여부</b><small>지금은 평일만, 주 45건</small></span></li>
+                        <li><span><b>외부에 공개할 수치·사례 범위</b><small>원고와 보도에 사용</small></span></li>
+            <li><span><b>언론보도 매체·발행 요일</b><small>컨펌은 화 주제, 목 초안, 금 최종</small></span></li>
           </ol>
         </div>
       </div>
@@ -632,49 +642,32 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
       <div class="row cols2">
         <div class="block" style="--cc:var(--c-review)">
           <h2><span class="dot"></span>리뷰 홈페이지 · 리뷰이야기<span class="cnt num" id="kwCntR"></span></h2>
-          <div class="tier"><span class="tier-l">P1 · 1페이지 밖 · 먼저 공략</span><div class="chips" id="kwR1">
+          <div class="tier"><span class="tier-l">P1 · 1페이지에 없음 (먼저 쓰기)</span><div class="chips" id="kwR1">
             <span class="chip p1" data-rank="4페이지" data-sub="네이버 웹 4페이지">쿠팡 구매리뷰</span><span class="chip p1" data-rank="6페이지" data-sub="네이버 웹 6페이지">쿠팡리뷰</span><span class="chip p1" data-rank="7페이지" data-sub="네이버 웹 7페이지">리뷰체험단 쿠팡</span><span class="chip p1" data-rank="7페이지" data-sub="네이버 웹 7페이지">리뷰체험단</span><span class="chip p1" data-rank="7페이지" data-sub="네이버 웹 7페이지">스마트스토어 리뷰</span><span class="chip p1" data-rank="8페이지" data-sub="네이버 웹 8페이지">쿠팡리뷰체험단</span></div></div>
           <div class="tier"><span class="tier-l">P2 · 1페이지 10~20위</span><div class="chips" id="kwR2">
             <span class="chip" data-rank="12위" data-sub="네이버 웹 12위">가구매리뷰</span><span class="chip" data-rank="12위" data-sub="네이버 웹 12위">쿠팡 리뷰 가구매 체험단</span></div></div>
-          <div class="tier"><span class="tier-l">P3 · 1페이지 상위 · 유지</span><div class="chips" id="kwR3">
+          <div class="tier"><span class="tier-l">P3 · 1페이지 상위 (유지)</span><div class="chips" id="kwR3">
             <span class="chip" data-rank="1위" data-sub="네이버 웹 1위">쿠팡가구매</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">쿠팡 가구매리뷰</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">가구매 체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">쿠팡 가구매 체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">쿠팡가구매리뷰체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스가구매 체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스마트스토어리뷰 가구매 체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스 리뷰 가구매 체험단</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스 리뷰 가구매</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스 구매리뷰</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스리뷰</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스상위노출</span><span class="chip" data-rank="1위" data-sub="네이버 웹 1위">스스 쿠팡상위노출</span></div></div>
         </div>
         <div class="block" style="--cc:var(--c-main)">
           <h2><span class="dot"></span>메인 홈페이지 · 마케팅 이야기 · 인사이트<span class="cnt num" id="kwCntM"></span></h2>
-          <div class="tier"><span class="tier-l">P1 · 1페이지 밖 · 먼저 공략</span><div class="chips" id="kwM1">
+          <div class="tier"><span class="tier-l">P1 · 1페이지에 없음 (먼저 쓰기)</span><div class="chips" id="kwM1">
             <span class="chip p1" data-rank="3페이지" data-sub="인사이트 · 네이버 웹 3페이지">GEO마케팅대행사</span><span class="chip p1" data-rank="4페이지" data-sub="마케팅 이야기 · 네이버 웹 4페이지">종합광고대행사</span><span class="chip p1" data-rank="5페이지" data-sub="인사이트 · 네이버 웹 5페이지">AEO마케팅</span><span class="chip p1" data-rank="7페이지" data-sub="인사이트 · 네이버 웹 7페이지">AEO GEO 마케팅</span></div></div>
           <div class="tier"><span class="tier-l">P2 · 1페이지 10~20위</span><div class="chips" id="kwM2">
             <span class="chip" data-rank="17위" data-sub="마케팅 이야기 · 네이버 웹 17위">종합마케팅대행사</span><span class="chip" data-rank="18위" data-sub="인사이트 · 네이버 웹 18위">AEO마케팅대행사</span><span class="chip" data-rank="20위" data-sub="마케팅 이야기 · 네이버 웹 20위">쿠팡상위노출</span></div></div>
-          <div class="tier"><span class="tier-l">P3 · 1페이지 상위 · 유지</span><div class="chips" id="kwM3">
+          <div class="tier"><span class="tier-l">P3 · 1페이지 상위 (유지)</span><div class="chips" id="kwM3">
             <span class="chip" data-rank="1위" data-sub="마케팅 이야기 · 네이버 웹 1위">굿투그레이트</span><span class="chip" data-rank="1위" data-sub="마케팅 이야기 · 네이버 웹 1위">종합광고대행사 굿투그레이트</span><span class="chip" data-rank="1위" data-sub="인사이트 · 네이버 웹 1위">AEO마케팅 굿투그레이트</span><span class="chip" data-rank="1위" data-sub="인사이트 · 네이버 웹 1위">AEO GEO 마케팅 굿투그레이트</span><span class="chip" data-rank="1위" data-sub="인사이트 · 네이버 웹 1위">GEO마케팅대행사 굿투그레이트</span></div></div>
         </div>
       </div>
       <div class="block" style="--cc:var(--c-press)">
-        <h2><span class="dot"></span>언론보도<span class="cnt">주마다 주제에 맞춰</span></h2>
+        <h2><span class="dot"></span>언론보도<span class="cnt">주제별 선정</span></h2>
         <ul class="plain">
-          <li>칼럼형 주제 제외, 출시·공개·제휴·수치 돌파·조사 발표 등 새 소식만 보도</li>
-          <li>고정 키워드 없이, 그 주 보도 주제에 맞춰 키워드를 정함</li>
-          <li>화요일 주제 컨펌 때 주제·핵심 메시지와 함께 키워드 확정, 제목·본문에 반영</li>
+          <li>새 소식만 보도 (출시, 공개, 제휴, 실적, 조사 결과), 칼럼형 제외</li>
+          <li>키워드는 그 주 보도 주제에 맞춰 선정</li>
+          <li>화요일 주제 컨펌 때 키워드도 함께 확정</li>
         </ul>
         <div class="tier"><span class="tier-l">넥스트몽 · 바꿔 쓰기</span><div class="chips">
           <span class="chip"><s>네이버 AI 브리핑 노출</s> → AI 브리핑 노출</span><span class="chip"><s>블로그체험단</s> → SNS 체험단</span><span class="chip"><s>블로그 체험단 비용</s> → 체험단 비용</span><span class="chip"><s>리뷰 체험단 대행사 추천</s> → 리뷰 체험단 대행사 고르는 기준</span></div></div>
-      </div>
-      <div class="block">
-        <h2>운영 원칙</h2>
-        <ul class="plain">
-          <li>글 제목과 첫 문단에 주요 키워드를 표기 그대로 사용 (띄어쓰기 포함)</li>
-          <li>P1(1페이지 밖)은 홈페이지 글과 네이버 블로그에 같은 날 발행, 블로그에서 홈페이지 글로 링크</li>
-          <li>같은 키워드는 반복 발행, 각도만 교체 (비용·업체 선정·진행 순서·기간·상담 질문)</li>
-          <li>리뷰홈 리뷰이야기: 쿠팡리뷰·가구매리뷰·스스리뷰·리뷰체험단 등 리뷰 키워드</li>
-          <li>메인홈 마케팅 이야기: 종합광고·IMC 광고·바이럴·숏폼·라이브커머스 등 마케팅 상품 전반</li>
-          <li>메인홈 AEOGEO 인사이트: AEO·GEO·AI 키워드</li>
-          <li>네이버 블로그: 리뷰·마케팅·AEO 키워드 종합</li>
-          <li>뜻이 같은 키워드('쿠팡리뷰체험단', '리뷰체험단 쿠팡' 등)도 표기별로 따로 발행</li>
-          <li>네이버 순위는 매주 화요일 확인, 1페이지에 올라온 키워드는 P3로 내리고 밀린 키워드는 P1로 올림</li>
-          <li>블로그·웹사이트 주제는 이서연·김영광이 주요 키워드 안에서 매주 선정, 보고 후 확정</li>
-          <li>언론보도는 김승일 메인, 이서연·김영광 서브로 매주 조율, 화요일 주제 컨펌</li>
-          <li>언론보도 키워드는 고정 목록 없이 주마다 보도 주제에 맞춰 정하고, 넥스트몽에 걸리는 단어는 바꿔 쓰기</li>
-        </ul>
       </div>
     </section>
 
@@ -742,32 +735,32 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
         <div class="block">
           <h2>주제 컨펌 전에 정할 것</h2>
           <ul class="brief">
-            <li><b>새 소식</b><span>이번에 새로 생긴 일 (출시·공개·제휴·수치 돌파·조사 발표·행사), 없으면 주제 변경</span></li>
+            <li><b>새 소식</b><span>이번에 새로 생긴 일. 없으면 주제 변경</span></li>
             <li><b>홍보 목적</b><span>알릴 내용과 이유</span></li>
-            <li><b>핵심 메시지</b><span>제목이 될 한 문장 (회사명·서비스명 포함)</span></li>
-            <li><b>보도 키워드</b><span>이번 주 주제에서 뽑아 제목·본문에 반영</span></li>
-            <li><b>근거 자료</b><span>수치·사례 (자료 없으면 그 주 주제 변경)</span></li>
+            <li><b>핵심 메시지</b><span>제목으로 쓸 한 문장. 회사명과 서비스명 포함</span></li>
+            <li><b>보도 키워드</b><span>제목과 본문에 넣을 키워드</span></li>
+            <li><b>근거 자료</b><span>수치, 사례. 없으면 주제 변경</span></li>
             <li><b>대표 코멘트</b><span>인용문 2~3문장</span></li>
-            <li><b>연결 페이지</b><span>기사에서 이어질 홈페이지 글</span></li>
+            <li><b>연결 페이지</b><span>기사에 링크할 홈페이지 글</span></li>
           </ul>
         </div>
         <div class="row cols2">
         <div class="block">
           <h2>보도 주제·방향</h2>
           <ul class="plain">
-            <li>칼럼·정보형 주제 제외, 새 소식이 있는 주제만 선정</li>
-            <li>소식 유형: 서비스 출시·플랫폼 공개·제휴·수치 돌파·조사 발표·행사·조직</li>
-            <li>제목은 '굿투그레이트, ○○ 출시·공개·체결·돌파' 형태, 날짜·수치 포함</li>
-            <li>소식이 없는 주는 자체 설문·데이터 집계로 발표 거리 준비</li>
-            <li>'진단부터 콘텐츠 실행까지 연결하는 통합마케팅' 같은 문구로 서비스 소개</li>
+            <li>새 소식이 있는 주제만 선정, 칼럼·정보형 제외</li>
+            <li>소식 종류: 서비스 출시, 플랫폼 공개, 제휴, 실적, 조사 결과, 행사, 조직 개편</li>
+            <li>제목 형식: '굿투그레이트, ○○ 출시'. 날짜와 수치 포함</li>
+            <li>소식이 없는 주는 설문이나 자체 데이터 집계로 발표 거리 마련</li>
+            <li>서비스 소개 문구 예: '진단부터 콘텐츠 실행까지 연결하는 통합마케팅'</li>
           </ul>
         </div>
         <div class="block">
-          <h2>넥스트몽 걸리는 단어<button class="lnk" id="copyNext">23개 복사</button></h2>
+          <h2>넥스트몽 금지어<button class="lnk" id="copyNext">23개 복사</button></h2>
           <div class="chips" id="nextWords">
             <span class="chip">1위</span><span class="chip">최저가</span><span class="chip">매니저</span><span class="chip">네이버</span><span class="chip">블로그</span><span class="chip">안전</span><span class="chip">최고</span><span class="chip">체모</span><span class="chip">상담</span><span class="chip">투자</span><span class="chip">주식</span><span class="chip">기타</span><span class="chip">일수</span><span class="chip">보장</span><span class="chip">식품</span><span class="chip">추천</span><span class="chip">무료</span><span class="chip">의사</span><span class="chip">블로거</span><span class="chip">공유</span><span class="chip">가입</span><span class="chip">관리자</span><span class="chip">운영자</span>
           </div>
-          <p class="muted t12" style="margin-top:12px">보도 제목·원고에서 빼거나 다른 표현으로</p>
+          <p class="muted t12" style="margin-top:12px">보도 제목과 원고에서 제외하거나 다른 말로 교체</p>
         </div>
       </div>
       </div>
@@ -775,55 +768,47 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
 
     <!-- 작성 기준 -->
     <section class="view" id="v-guide" hidden>
-      <div class="row cols3">
-        <div class="card tint blue fmtc"><span class="code">HT</span><p><b>번호 절차형</b> · 순서대로 따라 하는 단계와 체크리스트</p><p class="muted t12">예) 쿠팡리뷰 0개 신상품, 첫 리뷰 30개까지 준비하는 순서</p></div>
-        <div class="card fmtc"><span class="code">QA</span><p><b>두 가지 비교형</b> · A vs B 차이점과 선택 기준을 바로 답변</p><p class="muted t12">예) AEO마케팅과 SEO는 무엇이 다른가요?</p></div>
-        <div class="card tint purple fmtc"><span class="code">FAQ</span><p><b>질문마다 2~3문장 단답형</b> · 질문 6~10개, 실제 상담 질문 그대로 활용</p><p class="muted t12">예) 리뷰체험단 FAQ: 모집 기간·인원·리뷰 작성률</p></div>
+      <div class="block">
+        <h2>운영 원칙<span class="cnt num">15가지</span></h2>
+        <div class="tier"><span class="tier-l">글 쓸 때</span><ol class="rules"><li><span class="rn num">1</span><b>제목 맨 앞에 키워드</b><small>띄어쓰기까지 키워드 표 그대로</small></li><li><span class="rn num">2</span><b>첫 문단에 같은 키워드</b><small>질문과 답을 첫 문단에</small></li><li><span class="rn num">3</span><b>하루 채널별 3건</b><small>HT, QA, FAQ 1건씩</small></li><li><span class="rn num">4</span><b>블로그 글에 홈페이지 글 링크</b><small>같은 날 올린 글로 연결</small></li><li><span class="rn num">5</span><b>작성일과 출처 표기</b><small>수치, 사례, 인용에는 출처</small></li><li><span class="rn num">6</span><b>진행 방법·내부 상품명 비공개</b><small>관리 범위까지만 설명</small></li></ol></div>
+        <div class="tier"><span class="tier-l">주제 정할 때</span><ol class="rules"><li><span class="rn num">7</span><b>P1 키워드 먼저</b><small>네이버 1페이지에 없는 키워드</small></li><li><span class="rn num">8</span><b>키워드는 반복, 제목은 새로</b><small>비용, 업체 선정, 진행 순서, 기간, 상담 질문으로 바꿔 쓰기</small></li><li><span class="rn num">9</span><b>표기가 다르면 다른 키워드</b><small>'쿠팡리뷰체험단'과 '리뷰체험단 쿠팡'은 따로 발행</small></li><li><span class="rn num">10</span><b>메인홈은 하루씩 번갈아</b><small>마케팅 이야기, 인사이트</small></li><li><span class="rn num">11</span><b>화요일마다 순위 확인</b><small>1페이지에 오르면 P3, 밀리면 P1</small></li><li><span class="rn num">12</span><b>주제는 금요일 확정</b><small>이서연·김영광 선정, 팀장 보고</small></li></ol></div>
+        <div class="tier"><span class="tier-l">언론보도</span><ol class="rules"><li><span class="rn num">13</span><b>새 소식만 보도</b><small>출시, 공개, 제휴, 실적, 조사 결과. 칼럼형 제외</small></li><li><span class="rn num">14</span><b>김승일 메인, 이서연·김영광 서브</b><small>화요일 주제 컨펌</small></li><li><span class="rn num">15</span><b>넥스트몽 금지어 제외</b><small>언론보도 탭 작성 규칙에서 확인</small></li></ol></div>
       </div>
       <div class="block">
         <h2>사이트별 역할</h2>
         <ul class="kv">
-          <li><b>리뷰홈 리뷰이야기<span class="freq">g2greview.com</span></b><span>쿠팡리뷰·가구매리뷰·스스리뷰·리뷰체험단 등 리뷰 관련 글</span></li>
-          <li><b>메인홈 마케팅 이야기<span class="freq">gtog2024.com</span></b><span>종합광고·IMC 광고·바이럴·숏폼·라이브커머스 등 마케팅 상품 전반</span></li>
-          <li><b>메인홈 인사이트<span class="freq">gtog2024.com/AEOGEO</span></b><span>AEO·GEO·AI 관련 글</span></li>
-          <li><b>네이버 블로그<span class="freq">종합</span></b><span>리뷰·마케팅·AEO 주요 키워드 종합, 같은 날 홈페이지 글로 링크</span></li>
-          <li><b>언론보도<span class="freq">주 1건</span></b><span>출시·공개·제휴·수치 돌파·조사 발표 등 새 소식</span></li>
+          <li><b>리뷰홈 리뷰이야기<span class="freq">g2greview.com</span></b><span>리뷰 글 (쿠팡리뷰, 가구매리뷰, 스스리뷰, 리뷰체험단)</span></li>
+          <li><b>메인홈 마케팅 이야기<span class="freq">gtog2024.com</span></b><span>마케팅 상품 글 (종합광고, IMC 광고, 바이럴, 숏폼, 라이브커머스)</span></li>
+          <li><b>메인홈 인사이트<span class="freq">gtog2024.com/AEOGEO</span></b><span>AEO, GEO, AI 글</span></li>
+          <li><b>네이버 블로그<span class="freq">종합</span></b><span>전 분야 종합, 같은 날 올린 홈페이지 글 링크</span></li>
+          <li><b>언론보도<span class="freq">주 1건</span></b><span>새 소식 (출시, 공개, 제휴, 실적, 조사 결과)</span></li>
         </ul>
+      </div>
+      <div class="row cols3">
+        <div class="card tint blue fmtc"><span class="code">HT</span><p><b>절차형</b> · 번호를 매긴 단계별 설명</p><p class="muted t12">예) 쿠팡리뷰 0개 신상품, 첫 리뷰 30개까지 준비하는 순서</p></div>
+        <div class="card fmtc"><span class="code">QA</span><p><b>질문형</b> · 첫 문단에서 바로 답, 비교는 표로</p><p class="muted t12">예) AEO마케팅과 SEO는 무엇이 다른가요?</p></div>
+        <div class="card tint purple fmtc"><span class="code">FAQ</span><p><b>문답 모음형</b> · 질문 6~10개, 답은 2~3문장</p><p class="muted t12">예) 리뷰체험단 FAQ: 모집 기간·인원·리뷰 작성률</p></div>
       </div>
       <div class="row cols2">
         <div class="block">
           <h2>원고 구성 순서</h2>
           <ol class="steps">
-            <li><span>질문과 바로 답하는 첫 문단</span></li>
-            <li><span>비교표나 구체적인 숫자</span></li>
-            <li><span>실제 운영 사례와 공개 가능한 성과</span></li>
+            <li><span>첫 문단에 질문과 답</span></li>
+            <li><span>비교표 또는 숫자</span></li>
+            <li><span>운영 사례와 공개 가능한 성과</span></li>
             <li><span>한계와 주의할 점</span></li>
-            <li><span>회사 정보와 관련 서비스 링크</span></li>
+            <li><span>회사 정보와 서비스 링크</span></li>
           </ol>
         </div>
         <div class="block">
-          <h2>발행 규칙</h2>
+          <h2>성과 확인</h2>
           <ul class="kv">
-            <li><b>채널당<span class="freq">하루 3건</span></b><span>HT 1 · QA 1 · FAQ 1, 같은 날 같은 키워드</span></li>
-            <li><b>블로그<span class="freq">하루 3건</span></b><span>리뷰 키워드 1 · 메인 키워드 1 · P1 키워드 1, 같은 날 홈페이지 글로 링크</span></li>
-            <li><b>제목<span class="freq">필수</span></b><span>주요 키워드를 표기 그대로 제목 앞쪽에</span></li>
-            <li><b>키워드 반복<span class="freq">매주</span></b><span>주요 키워드는 반복 발행, 같은 제목·각도 재사용 금지</span></li>
-            <li><b>메인홈 게시판<span class="freq">격일</span></b><span>마케팅 이야기(마케팅 상품 전반) · 인사이트(AEO·GEO·AI)</span></li>
-            <li><b>주제 확정<span class="freq">매주</span></b><span>12/31까지 주요 키워드 기준 추천 주제 기재, 매주 보고 후 확정되면 확정 주제로 교체</span></li>
-            <li><b>상품 소개<span class="freq">주의</span></b><span>진행 방법·내부 상품명 공개 금지, 관리 범위만 설명</span></li>
-            <li><b>작성일·출처<span class="freq">필수</span></b><span>글마다 작성일 표기, 수치·사례·인용은 출처 명시</span></li>
-            <li><b>원고 요청<span class="freq">매번</span></b><span>HT·QA·FAQ 틀 중 하나를 지정하고, AI 인용 가능성을 높이는 구성(첫 문단 답변·숫자·작성일·출처)으로 요청</span></li>
+            <li><b>검색 노출<span class="freq">주 1회 · 금</span></b><span>키워드별 네이버 순위, 구글 1페이지 여부</span></li>
+            <li><b>AI 인용<span class="freq">월 2회 · 2·4주 수</span></b><span>질문 20개를 챗GPT, 제미나이, 네이버 AI 브리핑에 입력. 회사 언급 여부와 출처 기록</span></li>
+            <li><b>유입<span class="freq">주 1회 · 금</span></b><span>글별 유입 수와 검색어 (GA4, 서치콘솔, 블로그 통계)</span></li>
+            <li><b>상담 연결<span class="freq">월 1회 · 월말</span></b><span>상담 때 유입 경로 질문</span></li>
           </ul>
         </div>
-      </div>
-      <div class="block">
-        <h2>성과 확인</h2>
-        <ul class="kv">
-          <li><b>검색 노출<span class="freq">주 1회 · 금</span></b><span>주요 키워드별 네이버 순위 (홈페이지 글 · 네이버 블로그 글), 구글 1페이지 여부</span></li>
-          <li><b>AI 인용<span class="freq">월 2회 · 2·4주 수</span></b><span>고정 질문 20개를 챗GPT·제미나이·네이버 AI 브리핑에 질의, 회사 언급·출처 기록</span></li>
-          <li><b>유입<span class="freq">주 1회 · 금</span></b><span>글별 유입·검색어 (GA4, 서치콘솔, 블로그 통계)</span></li>
-          <li><b>상담 연결<span class="freq">월 1회 · 월말</span></b><span>상담 시 유입 경로 질문 추가</span></li>
-        </ul>
       </div>
     </section>
   </div>
@@ -841,20 +826,20 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
   </div>
   <div class="rsec">
     <h2>담당</h2>
-    <div class="notif" data-ps="lee"><span class="ic" style="--pc:var(--c-main)">서</span><span class="tx"><span>이서연</span><small>블로그·웹사이트 업로드 주담당, 키워드·주제·내용은 김영광과 함께. 언론보도 서브 (메인 김승일)</small></span></div>
-    <div class="notif" data-ps="ksi"><span class="ic" style="--pc:var(--yellow)">승</span><span class="tx"><span>김승일</span><small>언론보도 메인, 이서연·김영광이 서브로 함께 진행</small></span></div>
-    <div class="notif" data-ps="kim"><span class="ic" style="--pc:var(--c-blog)">영</span><span class="tx"><span>김영광</span><small>언론보도 서브 (메인 김승일), 블로그·웹사이트 키워드·주제 함께 기획, 성과 확인</small></span></div>
-    <div class="notif" data-ps="t"><span class="ic" style="--pc:var(--c-press)">컨</span><span class="tx"><span>팀장</span><small>모든 주제 보고·컨펌 (블로그·웹 주제 확정, 보도 주제·초안·최종안)</small></span></div>
+    <div class="notif" data-ps="lee"><span class="ic" style="--pc:var(--c-main)">서</span><span class="tx"><span>이서연</span><small>블로그·웹사이트 업로드 담당. 주제와 내용은 김영광과 함께. 언론보도 서브</small></span></div>
+    <div class="notif" data-ps="ksi"><span class="ic" style="--pc:var(--yellow)">승</span><span class="tx"><span>김승일</span><small>언론보도 메인</small></span></div>
+    <div class="notif" data-ps="kim"><span class="ic" style="--pc:var(--c-blog)">영</span><span class="tx"><span>김영광</span><small>블로그·웹사이트 주제 기획, 성과 확인. 언론보도 서브</small></span></div>
+    <div class="notif" data-ps="t"><span class="ic" style="--pc:var(--c-press)">컨</span><span class="tx"><span>팀장</span><small>블로그·웹 주제 확정, 보도 주제·초안·최종안 컨펌</small></span></div>
   </div>
 </aside>
 </div>
 
 <nav class="tabbar" aria-label="주요 메뉴"><button class="tb" data-t="overview"><svg><use href="#i-pie"/></svg>오늘</button><button class="tb" data-t="daily"><svg><use href="#i-list"/></svg>일별</button><button class="tb" data-t="schedule"><svg><use href="#i-cal"/></svg>주간</button><button class="tb" data-t="monthly"><svg><use href="#i-grid"/></svg>월·분기</button><button class="tb" id="tbMore"><svg><use href="#i-more"/></svg>더보기</button></nav>
 <div class="sheet" id="sheet" hidden>
+  <button class="nav" data-t="guide"><svg class="ico"><use href="#i-book"/></svg>운영 원칙</button>
   <button class="nav" data-t="keywords"><svg class="ico"><use href="#i-key"/></svg>키워드</button>
   <button class="nav" data-t="pool"><svg class="ico"><use href="#i-box"/></svg>주제 후보</button>
   <button class="nav" data-t="press"><svg class="ico"><use href="#i-news"/></svg>언론보도</button>
-  <button class="nav" data-t="guide"><svg class="ico"><use href="#i-book"/></svg>작성 기준</button>
   <button class="nav" id="sheetRight"><svg class="ico"><use href="#i-side"/></svg>이번 주·담당</button>
 </div>
 <div class="scrim" id="scrim" hidden></div>
@@ -910,12 +895,12 @@ const PRESS = [
   ["2026-12-28","main","사업 계획","굿투그레이트, 2027년 사업 계획 발표… AEO·GEO·리뷰 플랫폼 중심 확대","신규 서비스·조직 계획 확정 · 대표 신년 코멘트"]
 ];
 const STEPS = [
-  {name:"보도 내용 조율",short:"내용 조율",desc:"보도 키워드·주제·근거 후보 함께 정리",who:W("ksi","lee+","kim+")},
-  {name:"주제 컨펌",short:"주제 컨펌",desc:"팀장에게 주제·핵심 메시지 보고 후 확정",who:W("ksi","lee+","kim+","t")},
-  {name:"원고·배너 제작",short:"원고·배너",desc:"확정 주제로 원고 초안·배너 제작, 내용 함께 점검",who:W("ksi","lee+","kim+")},
-  {name:"초안 컨펌 후 수정",short:"초안 컨펌",desc:"팀장에게 초안 보고 후 의견 반영해 당일 수정",who:W("t","ksi","lee+","kim+")},
-  {name:"최종 컨펌 후 발행 요청",short:"최종 컨펌",desc:"팀장 최종안 컨펌 후 매체에 발행 요청",who:W("t","ksi","lee+","kim+")},
-  {name:"보도 게재",short:"보도 게재",desc:"게재 확인 후 관련 홈페이지 글과 상호 링크",who:W("ksi","lee+","kim+")}
+  {name:"보도 내용 조율",short:"내용 조율",desc:"보도 주제, 키워드, 근거 자료 후보 정리",who:W("ksi","lee+","kim+")},
+  {name:"주제 컨펌",short:"주제 컨펌",desc:"주제와 핵심 메시지 팀장 보고 후 확정",who:W("ksi","lee+","kim+","t")},
+  {name:"원고·배너 제작",short:"원고·배너",desc:"원고 초안과 배너 제작",who:W("ksi","lee+","kim+")},
+  {name:"초안 컨펌 후 수정",short:"초안 컨펌",desc:"초안 팀장 보고, 의견 반영해 당일 수정",who:W("t","ksi","lee+","kim+")},
+  {name:"최종 컨펌 후 발행 요청",short:"최종 컨펌",desc:"최종안 컨펌 후 매체에 발행 요청",who:W("t","ksi","lee+","kim+")},
+  {name:"보도 게재",short:"보도 게재",desc:"게재 확인, 홈페이지 글과 서로 링크",who:W("ksi","lee+","kim+")}
 ];
 const POFF = [-7,-6,-5,-4,-3,0];
 const PD_CACHE = new Map();
@@ -933,8 +918,8 @@ const PREP = {name:"첫 보도 준비",short:"보도 준비",desc:"첫 보도(11
 const BLOG_WEEKS = [];
 for (let M = mondayOf(addD(START,7)); M <= END; M = addD(M,7)) { const fix = prevWD(addD(M,-3)); const sel = prevWD(addD(fix,-1)); BLOG_WEEKS.push({M, sel, fix}); }
 const blogWeek = M => BLOG_WEEKS.find(b => same(b.M, M));
-const blogSel = b => ({name:"다음 주 주제·키워드 선정",short:"주제 선정",desc:`${md(b.M)}~ 주 리뷰홈·메인홈·블로그 주제를 주요 키워드 안에서 선정 (키워드·주제 후보 탭 활용)`,freq:`${md(b.M)}~ 주 주제`,who:W("lee","kim"),kind:"blogsel",b});
-const blogFix = b => ({name:"다음 주 주제 보고·확정",short:"주제 확정",desc:`${md(b.M)}~ 주 주제를 팀장에게 보고 후 확정, 확정안 공유`,freq:`${md(b.M)}~ 주 주제`,who:W("lee","kim","t"),kind:"blogfix",b});
+const blogSel = b => ({name:"다음 주 주제·키워드 선정",short:"주제 선정",desc:`${md(b.M)}~ 주 주제 선정. 키워드 탭의 키워드 안에서 선택`,freq:`${md(b.M)}~ 주 주제`,who:W("lee","kim"),kind:"blogsel",b});
+const blogFix = b => ({name:"다음 주 주제 보고·확정",short:"주제 확정",desc:`${md(b.M)}~ 주 주제 팀장 보고 후 확정, 팀 공유`,freq:`${md(b.M)}~ 주 주제`,who:W("lee","kim","t"),kind:"blogfix",b});
 
 // ===== 주제: 확정분 + 키워드 기반 추천 주제 (확정되면 확정으로 교체) =====
 const T = {
@@ -977,12 +962,12 @@ function weekStatus(M){
 
 // ===== 고정 업무 =====
 const WK = {
-  plan:{name:"주간 발행 계획 공유",short:"계획 공유",desc:"이번 주 확정 주제·키워드·보도 일정 공유",freq:"주 1회 · 주 첫 근무일",who:W("lee","kim","ksi+"),kind:"plan"},
-  kw:{name:"주요 키워드 순위 점검",short:"순위 점검",desc:"주요 키워드 네이버 순위 확인(홈페이지 글·블로그 글), 1페이지 밖 키워드를 다음 주 주제에 먼저 배정",freq:"주 1회 · 화",who:W("kim","lee+"),kind:"kw"},
-  qa:{name:"상담 질문 수집",short:"상담 질문",desc:"상담에서 받은 질문을 FAQ·주제 후보로 기록",freq:"주 1회 · 수",who:W("kim","lee+"),kind:"qa"},
-  ai:{name:"AI 인용 체크",short:"AI 인용",desc:"고정 질문 20개를 챗GPT·제미나이·네이버 AI 브리핑에 질의, 회사 언급·출처 기록",freq:"월 2회 · 2·4주 수",who:W("kim","ksi+"),kind:"ai"},
-  perf:{name:"주간 성과 확인",short:"주간 성과",desc:"주요 키워드 네이버 순위·구글 1페이지 여부, GA4·서치콘솔·블로그 통계 유입",freq:"주 1회 · 주 마지막 근무일",who:W("kim","lee+"),kind:"perf"},
-  inflow:{name:"상담 유입 경로 집계",short:"상담 집계",desc:"상담 시 확인한 유입 경로 월 단위 합산",freq:"월 1회 · 월말",who:W("kim"),kind:"inflow"}
+  plan:{name:"주간 발행 계획 공유",short:"계획 공유",desc:"이번 주 주제, 키워드, 보도 일정 공유",freq:"주 1회 · 주 첫 근무일",who:W("lee","kim","ksi+"),kind:"plan"},
+  kw:{name:"키워드 순위 확인",short:"순위 점검",desc:"키워드별 네이버 순위 확인. 1페이지에 없는 키워드는 다음 주 주제에 먼저 배정",freq:"주 1회 · 화",who:W("kim","lee+"),kind:"kw"},
+  qa:{name:"상담 질문 수집",short:"상담 질문",desc:"상담 때 받은 질문 기록 (FAQ, 주제 후보용)",freq:"주 1회 · 수",who:W("kim","lee+"),kind:"qa"},
+  ai:{name:"AI 인용 체크",short:"AI 인용",desc:"질문 20개를 챗GPT, 제미나이, 네이버 AI 브리핑에 입력. 회사 언급 여부와 출처 기록",freq:"월 2회 · 2·4주 수",who:W("kim","ksi+"),kind:"ai"},
+  perf:{name:"주간 성과 확인",short:"주간 성과",desc:"키워드별 네이버 순위, 구글 1페이지 여부, 글별 유입 수 확인",freq:"주 1회 · 주 마지막 근무일",who:W("kim","lee+"),kind:"perf"},
+  inflow:{name:"상담 유입 경로 집계",short:"상담 집계",desc:"상담 유입 경로 월별 합계",freq:"월 1회 · 월말",who:W("kim"),kind:"inflow"}
 };
 const ONEOFF = {
   "2026-11-03":{name:"업무 공지",short:"업무 공지",desc:"AEO·SEO 발행 일정·담당 공지",freq:"1회",who:W("t"),kind:"oneoff"},
@@ -1011,11 +996,11 @@ function tasksOn(d){
   }
   TASK_CACHE.set(k,r); return r;
 }
-const DAILY_AM = {name:"오늘 주제·키워드 점검",short:"주제 점검",desc:"오늘 발행할 3묶음의 주요 키워드·제목 확인, 제목에 키워드 표기 그대로 포함",who:W("lee","kim"),kind:"daily"};
+const DAILY_AM = {name:"오늘 주제·키워드 점검",short:"주제 점검",desc:"오늘 쓸 키워드와 제목 9건 확인",who:W("lee","kim"),kind:"daily"};
 const CHROWS = [
-  {lane:"review",name:"리뷰홈 3건 작성·업로드",short:"리뷰홈 3건",desc:"HT·QA·FAQ 3건 업로드",who:W("lee","kim+"),ci:0},
-  {lane:"main",name:"메인홈 3건 작성·업로드",short:"메인홈 3건",desc:"HT·QA·FAQ 3건 업로드",who:W("lee","kim+"),ci:1},
-  {lane:"blog",name:"블로그 3건 작성·업로드",short:"블로그 3건",desc:"주요 키워드 글 3건 업로드, 당일 홈페이지 글 링크",who:W("lee","kim+"),ci:2}
+  {lane:"review",name:"리뷰홈 3건 작성·업로드",short:"리뷰홈 3건",desc:"HT, QA, FAQ 1건씩",who:W("lee","kim+"),ci:0},
+  {lane:"main",name:"메인홈 3건 작성·업로드",short:"메인홈 3건",desc:"HT, QA, FAQ 1건씩",who:W("lee","kim+"),ci:1},
+  {lane:"blog",name:"블로그 3건 작성·업로드",short:"블로그 3건",desc:"키워드별 1건씩, 오늘 올린 홈페이지 글 링크",who:W("lee","kim+"),ci:2}
 ];
 const LANES = {review:"리뷰 홈페이지",main:"메인 홈페이지",blog:"네이버 블로그",press:"언론보도",g:"공통"};
 function flatRows(d){
@@ -1082,7 +1067,7 @@ const SITE_C = {"리뷰홈":"review","메인홈":"main","블로그":"blog"};
 
 // ===== 탭 =====
 const app = $("app");
-const titles = {overview:"오늘",daily:"일별 업무",schedule:"주간 발행",monthly:"월·분기 일정",keywords:"키워드",pool:"주제 후보",press:"언론보도",guide:"작성 기준"};
+const titles = {overview:"오늘",daily:"일별 업무",schedule:"주간 발행",monthly:"월·분기 일정",keywords:"키워드",pool:"주제 후보",press:"언론보도",guide:"운영 원칙"};
 const FOCUS_TABS = new Set(["overview","daily","monthly","press"]);
 const BOTTOM = new Set(["overview","daily","schedule","monthly"]);
 function closeOverlays(){ $("sheet").hidden = true; app.classList.remove("show-right"); $("scrim").hidden = true; }
