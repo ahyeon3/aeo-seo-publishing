@@ -509,6 +509,13 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
 .toast{font-size:14px;padding:10px 16px;border-radius:10px}
 .pal-i{padding:10px 12px}
 .more{height:40px}
+.tr.kf{grid-template-columns:72px minmax(0,1fr) minmax(0,1.5fr) 88px;align-items:center;cursor:pointer}
+.tr.kf[role="button"]:hover{background:var(--fg5)}
+.tr.kf .d{font-size:14px;color:var(--fg)}
+.tr.kf small{display:block;font-size:12px;line-height:18px;color:var(--fg60)}
+.kf-g{padding:18px 8px 6px;font-size:13px;line-height:20px;font-weight:600;color:var(--fg60);border-top:1px solid var(--fg10)}
+.tr.th.kf+.kf-g{border-top:0}
+.kf-g+.tr.kf{border-top:0}
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--fg10)}
 .rules .rn{grid-row:1/3;width:28px;height:28px;border-radius:8px;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
@@ -523,6 +530,7 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
   .wkr{grid-template-columns:1fr;gap:6px;padding:14px 8px}
   .tr.press{grid-template-columns:72px 1fr}.tr.press .pl{grid-column:2}.tr.press .h{grid-column:1/-1}.tr.press .st{grid-column:1/-1;flex-direction:row;align-items:center}
   .kv li{grid-template-columns:1fr;gap:2px}
+  .tr.kf{grid-template-columns:40px minmax(0,1fr) 72px;gap:4px 12px}.tr.kf .out{grid-column:2/-1;grid-row:2}.tr.th.kf span:nth-child(3){display:none}
   button.tl-i::after,.pi::after{display:none}
   .search{width:auto}
   .col21{grid-template-columns:1fr}
@@ -660,6 +668,10 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
           <div class="tier"><span class="tier-l">P3</span><div class="chips" id="kwM3">
             </div></div>
         </div>
+      </div>
+      <div class="block">
+        <h2>파일 전체 목록<span class="cnt num" id="kfCnt"></span></h2>
+        <div class="table" id="kfTable"></div>
       </div>
       <div class="block" style="--cc:var(--c-press)">
         <h2><span class="dot"></span>언론보도<span class="cnt">주제별 선정</span></h2>
@@ -1061,7 +1073,7 @@ async function copy(text, label){
   catch(e) { const a = document.createElement("textarea"); a.value = text; a.style.position = "fixed"; a.style.opacity = 0; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch(_) {} a.remove(); }
   toast(label || "복사 완료");
 }
-document.addEventListener("click", e => { const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy, "제목 복사 완료"); });
+document.addEventListener("click", e => { const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy, c.dataset.msg || "제목 복사 완료"); });
 document.addEventListener("keydown", e => { if ((e.key==="Enter" || e.key===" ") && e.target.matches && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); } });
 const segBtns = (opts, cur) => opts.map(([v,l]) => `<button aria-pressed="${v===cur}" data-v="${esc(v)}">${l}</button>`).join("");
 const onSeg = (id, fn) => $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (b) fn(b.dataset.v); });
@@ -1363,11 +1375,20 @@ function initKeywords(){
   $("kwSrc").innerHTML = segBtns([["","전체 출처"],["기존","기존"],["상품","상품"],["시장","시장"]], kwSrc);
   KW_IDS.forEach(id => $(id).addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; const n = topicsOfKw(c.dataset.kw); if (n) openPool(c.dataset.kw); else copy(c.dataset.kw, "키워드 복사 완료"); }));
 }
+const KFILE = [["가구매리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","1","12위","","1페이지 노출"],["스스가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","2","1위","","1페이지 노출"],["스마트스토어리뷰 가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","3","1위","","1페이지 노출"],["가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","4","1위","","1페이지 노출"],["쿠팡 리뷰 가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","5","12위","","1페이지 노출"],["쿠팡 가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","6","1위","","1페이지 노출"],["쿠팡가구매리뷰체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","8","1위","","1페이지 노출"],["스스 리뷰 가구매 체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","9","1위","","1페이지 노출"],["스스 리뷰 가구매","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","11","1위","","1페이지 노출"],["스스 구매리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","12","1위","","1페이지 노출"],["굿투그레이트","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","13","1위","","1페이지 노출"],["굿투그레이트","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","14","3위","","1페이지 노출"],["AEO마케팅대행사","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","15","18위","","1페이지 노출"],["스스리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","16","1위","","1페이지 노출"],["스스상위노출","리뷰체험단, 지금은 ‘자연스러운 흐름’이 가장 중요하다","18","1위","","1페이지 노출"],["스스 쿠팡상위노출","리뷰체험단, 지금은 ‘자연스러운 흐름’이 가장 중요하다","19","1위","","1페이지 노출"],["AEO마케팅 굿투그레이트","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","20","1위","","1페이지 노출"],["AEO GEO 마케팅 굿투그레이트","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","21","1위","","1페이지 노출"],["GEO마케팅대행사 굿투그레이트","About | 굿투그레이트 AEO | AEO GEO 종합 광고 마케팅 대행사 에이전트","22","1위","","1페이지 노출"],["종합광고대행사 굿투그레이트","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","23","1위","","1페이지 노출"],["쿠팡 가구매리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","24","1위","","1페이지 노출"],["쿠팡가구매","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","47","1위","","1페이지 노출"],["가구매리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","25","13위","","1페이지 노출"],["스스가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","26","2위","","1페이지 노출"],["가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","28","14위","","1페이지 노출"],["쿠팡 리뷰 가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","29","11위","","1페이지 노출"],["종합마케팅대행사","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","30","17위","","1페이지 노출"],["쿠팡 가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","31","15위","","1페이지 노출"],["쿠팡 리뷰 가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","32","10위","","1페이지 노출"],["쿠팡가구매리뷰체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","33","2위","","1페이지 노출"],["스스 리뷰 가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","34","2위","","1페이지 노출"],["스마트스토어 리뷰 가구매 체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","35","2위","","1페이지 노출"],["스스 리뷰 가구매","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","36","5위","","1페이지 노출"],["스스 구매리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","37","2위","","1페이지 노출"],["굿투그레이트","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","38","2위","","1페이지 노출"],["굿투그레이트","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","39","10위","","1페이지 노출"],["스스리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","40","9위","","1페이지 노출"],["스스상위노출","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","41","15위","","1페이지 노출"],["스스 쿠팡상위노출","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","42","6위","","1페이지 노출"],["AEO마케팅 굿투그레이트","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","43","2위","","1페이지 노출"],["AEO GEO 마케팅 굿투그레이트","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","44","2위","","1페이지 노출"],["GEO마케팅대행사 굿투그레이트","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","45","2위","","1페이지 노출"],["종합광고대행사 굿투그레이트","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","46","2위","","1페이지 노출"],["쿠팡 가구매리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","15위","","1페이지 노출"],["쿠팡가구매","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","13위","","1페이지 노출"],["쿠팡상위노출","쿠팡상위노출과 판매량·전환율은 어떤 관계가 있을까?","48","20위","","1페이지 노출"],["쿠팡 구매리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","16","4페이지","","1페이지에 없음"],["쿠팡 구매리뷰","구매전환 높여주는 네이버 쿠팡의 후기 구매 리뷰 늘리는 법","","6페이지","","1페이지에 없음"],["쿠팡 가구매리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","3페이지","위로옮김","1페이지에 없음"],["스마트스토어 리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","18","8페이지","","1페이지에 없음"],["스마트스토어 리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","7페이지","","1페이지에 없음"],["쿠팡리뷰","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","21","6페이지","","1페이지에 없음"],["쿠팡리뷰","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","7페이지","","1페이지에 없음"],["쿠팡리뷰체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","27","8페이지","","1페이지에 없음"],["쿠팡리뷰체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","27","8페이지","","1페이지에 없음"],["리뷰체험단 쿠팡","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","29","7페이지","","1페이지에 없음"],["리뷰체험단 쿠팡","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","29","7페이지","","1페이지에 없음"],["AEO마케팅","인사이트 | 굿투그레이트 AEO | AEO GEO 종합 광고 마케팅 대행사 에이전트","39","5페이지","","1페이지에 없음"],["AEO GEO 마케팅","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","40","7페이지","","1페이지에 없음"],["AEO GEO 마케팅","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","40","8페이지","","1페이지에 없음"],["GEO마케팅대행사","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","41","3페이지","","1페이지에 없음"],["GEO마케팅대행사","굿투그레이트(G2G) | AEO·GEO·AI 기반 종합광고대행사","41","5페이지","","1페이지에 없음"],["종합광고대행사","종합광고대행사 굿투그레이트 G2G | AEO·GEO·AI 마케팅 · 리워드트래픽 · 중국인플루언서","42","4페이지","","1페이지에 없음"],["쿠팡가구매","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","4페이지","위로옮김","1페이지에 없음"],["리뷰체험단","쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 | 굿투그레이트","44","9페이지","","1페이지에 없음"],["리뷰체험단","부산 쿠팡 네이버 스마트스토어 리뷰 구매 가구매 체험단 마케팅 굿투그레이트","","7페이지","","1페이지에 없음"]];
+function renderKfile(s){
+  const tier = kwTier==="P1" ? "1페이지 노출" : kwTier==="P2" ? "1페이지에 없음" : "";
+  const list = KFILE.filter(r => (!tier || r[5]===tier) && (!s || (r[0]+" "+r[1]).toLowerCase().includes(s)));
+  $("kfCnt").textContent = `${list.length}행 · 키워드 ${new Set(list.map(r => r[0])).size}개`;
+  let g = "";
+  $("kfTable").innerHTML = `<div class="tr th kf"><span>우선순위</span><span>키워드</span><span>노출 페이지</span><span>순위</span></div>` + list.map(r => { const head = r[5]!==g ? `<div class="kf-g">${g = r[5]}</div>` : ""; return head + `<div class="tr kf" role="button" tabindex="0" data-msg="키워드 복사 완료" data-copy="${esc(r[0])}"><span class="d num">${r[2] || "—"}</span><span class="h">${r[0]}</span><span class="out">${r[1]}</span><span class="num">${r[3]}${r[4] ? `<small>${r[4]}</small>` : ""}</span></div>`; }).join("") || `<p class="muted">조건에 맞는 행 없음</p>`;
+}
 function filterKw(){
   const s = kwQ.trim().toLowerCase(); let n = 0;
+  renderKfile(s);
   KW_IDS.forEach(id => { let v = 0; $(id).querySelectorAll(".chip").forEach(c => { const hit = (!kwTier || c.dataset.tier===kwTier) && (!kwSrc || c.dataset.src===kwSrc) && (!s || c.dataset.kw.toLowerCase().includes(s)); c.hidden = !hit; if (hit) { v++; n++; } }); $(id).closest(".tier").hidden = !v; });
   ["R","M"].forEach(g => { const c = ["1","2","3"].reduce((a,x) => a + $("kw"+g+x).querySelectorAll(".chip:not([hidden])").length, 0); $("kwCnt"+g).textContent = c+"개"; });
-  $("kwCnt").textContent = n+"개";
+  $("kwCnt").textContent = `키워드 ${n}개 · 파일 ${KFILE.length}행`;
 }
 onSeg("kwTier", v => { kwTier = v; $("kwTier").innerHTML = segBtns([["","전체"],["P1","P1 · 1페이지 노출"],["P2","P2 · 1페이지에 없음"]], kwTier); filterKw(); });
 onSeg("kwSrc", v => { kwSrc = v; $("kwSrc").innerHTML = segBtns([["","전체 출처"],["기존","기존"],["상품","상품"],["시장","시장"]], kwSrc); filterKw(); });
