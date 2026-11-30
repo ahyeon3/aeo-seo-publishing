@@ -5,12 +5,12 @@
 <script>try{var u=JSON.parse(localStorage.getItem("aeo-ui")||"{}");if(u.theme)document.documentElement.setAttribute("data-theme",u.theme)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>AEO·SEO 콘텐츠 발행</title>
-<meta property="og:title" content="AEO·SEO 콘텐츠 발행">
-<meta property="og:description" content="AEO·SEO 콘텐츠 발행 대시보드 · GOOD TO GREAT">
+<title>AEO·SEO·GEO 콘텐츠 발행</title>
+<meta property="og:title" content="AEO·SEO·GEO 콘텐츠 발행">
+<meta property="og:description" content="AEO·SEO·GEO 콘텐츠 발행 대시보드 · GOOD TO GREAT">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahyeon3.github.io/aeo-seo-publishing/">
-<meta name="description" content="AEO·SEO 콘텐츠 발행 대시보드 · GOOD TO GREAT">
+<meta name="description" content="AEO·SEO·GEO 콘텐츠 발행 대시보드 · GOOD TO GREAT">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -584,7 +584,7 @@ button.tl-i:hover::after,button.tl-i:focus-visible::after,.pi:hover::after,.pi:f
   <header class="top">
     <div class="group" style="min-width:0">
       <button class="ib hide-m" id="btnSide" title="메뉴 접기" aria-label="메뉴 접기"><svg><use href="#i-side"/></svg></button>
-      <div class="crumb"><span class="cur">AEO·SEO 콘텐츠 발행</span></div>
+      <div class="crumb"><span class="cur">AEO·SEO·GEO 콘텐츠 발행</span></div>
     </div>
     <div class="group" style="gap:20px">
       <button class="search" id="btnSearch" aria-label="전체 검색"><svg><use href="#i-search"/></svg><span class="ph">검색</span><kbd class="hide-m">⌘K</kbd></button>
@@ -1095,7 +1095,7 @@ function showTab(t){
   $("ptitle").textContent = titles[t];
   $("pdate").textContent = t==="overview" ? mdw(TODAY) : "";
   $("pf").hidden = !FOCUS_TABS.has(t);
-  document.title = `${titles[t]} · AEO·SEO 콘텐츠 발행`;
+  document.title = `${titles[t]} · AEO·SEO·GEO 콘텐츠 발행`;
   window.scrollTo(0,0); hideTip(); closeOverlays();
 }
 function openTab(t){ if (location.hash.slice(1)===t) showTab(t); else location.hash = t; }
